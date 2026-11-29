@@ -449,7 +449,9 @@ object WebApi {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Engine.say("Eşitleme olmadı. Aynı Wi-Fi'de misiniz, adres ve kod doğru mu? (${e.message?.take(60)})")
+                val why = if (e is HttpErr && e.code == 403) "Kod yanlış, bilgisayardaki 6 haneyi tekrar kontrol et"
+                else "Bilgisayara ulaşılamadı. Aynı Wi-Fi'de misin? Bilgisayarda Telefonla eşitle sayfasındaki Güvenlik duvarına izin ver düğmesine bas, sonra Durdur ve tekrar Başlat."
+                Engine.say(why)
             }
         }
     }
